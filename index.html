@@ -280,8 +280,50 @@
     .connect-content { max-width: 810px; margin-inline: auto; }
     .connect-section h2 { max-width: 760px; margin: 18px auto; color: #f6f0e8; font: 400 clamp(3rem, 6vw, 5.8rem)/.95 var(--serif); letter-spacing: -.06em; }
     .connect-section .section-copy { max-width: 670px; margin: 0 auto 31px; color: #c0b8ae; font-size: .93rem; line-height: 1.9; }
-    .connect-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
-    .email-address { display: inline-block; margin-top: 24px; color: #dbad90; font-size: .85rem; text-decoration: none; letter-spacing: .025em; }
+    .connect-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px;
+      max-width: 820px; margin: 38px auto 0; text-align: left;
+    }
+    .connect-actions .button {
+      display: flex; width: 100%; min-width: 0; min-height: 76px; box-sizing: border-box;
+      align-items: center; justify-content: space-between; gap: 18px; padding: 17px 20px;
+      border: 1px solid rgba(226,207,190,.2); border-radius: 4px;
+      color: #f4ece3; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+      font-size: .78rem; font-weight: 650; letter-spacing: .015em; line-height: 1.4;
+      text-align: left; text-decoration: none; text-transform: none;
+      transition: transform .25s var(--ease), background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .connect-actions .button:hover {
+      transform: translateY(-3px); border-color: rgba(213,161,132,.72);
+      background: rgba(213,161,132,.085); box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    }
+    .connect-button-copy { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+    .connect-button-title { display: block; color: inherit; font-size: .88rem; font-weight: 700; letter-spacing: .005em; line-height: 1.35; }
+    .connect-button-note { display: block; color: #aaa197; font-size: .7rem; font-weight: 400; letter-spacing: .01em; line-height: 1.4; }
+    .connect-actions .button-arrow {
+      display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center;
+      border: 1px solid rgba(213,161,132,.42); border-radius: 50%;
+      color: #e0ad8e; background: rgba(213,161,132,.055); font-size: .95rem; line-height: 1;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .connect-actions .button:hover .button-arrow { transform: translate(2px,-2px); background: rgba(213,161,132,.16); }
+    .connect-actions .button-community {
+      grid-column: 1 / -1; min-height: 92px; padding: 20px 24px;
+      border-color: transparent; color: #211b17;
+      background: linear-gradient(108deg, #d5a184 0%, #e2b69c 52%, #c99073 100%);
+      box-shadow: 0 10px 28px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .connect-actions .button-community:hover {
+      border-color: rgba(255,236,220,.55); color: #1d1815;
+      background: linear-gradient(108deg, #e1b092 0%, #edc4aa 52%, #d7a083 100%);
+      box-shadow: 0 15px 32px rgba(0,0,0,.22);
+    }
+    .connect-button-kicker { display: block; color: rgba(37,27,21,.72); font-size: .58rem; font-weight: 800; letter-spacing: .18em; line-height: 1.3; text-transform: uppercase; }
+    .connect-actions .button-community .connect-button-title { margin-top: 3px; font-size: 1rem; font-weight: 800; }
+    .connect-actions .button-community .button-arrow { border-color: rgba(40,27,20,.25); color: #241b16; background: rgba(40,27,20,.08); }
+    .connect-actions .button-community:hover .button-arrow { background: rgba(40,27,20,.14); }
+    .email-address { display: inline-block; margin-top: 27px; color: #dbad90; font-size: .85rem; text-decoration: none; letter-spacing: .025em; }
     .email-address:hover { color: #f0c4a7; text-decoration: underline; text-underline-offset: 5px; }
     .closing-line { margin: 50px 0 8px; color: #c8b7a8; font: italic 1.15rem var(--serif); }
     .closing-name { color: #f6f0e8; font: 2rem var(--serif); letter-spacing: .015em; }
@@ -353,6 +395,9 @@
       .flag { flex-basis: 24px; width: 24px; height: 18px; }
       .flag img { width: 24px; height: 18px; }
       .connect-section h2 { font-size: clamp(3rem, 11vw, 5rem); }
+      .connect-actions { grid-template-columns: 1fr; max-width: 520px; gap: 10px; margin-top: 29px; }
+      .connect-actions .button { min-height: 72px; padding: 15px 17px; }
+      .connect-actions .button-community { min-height: 84px; padding: 18px 19px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
       .footer-copy { text-align: left; }
     }
@@ -418,10 +463,10 @@
     .journey-section .section-heading h2 em { color: var(--copper-light); font-weight: 400; }
     .journey-section .section-heading p { color: #aaa39a; }
     .journey-track { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
-    .journey-track::before { content: ""; position: absolute; left: 7%; right: 7%; top: 35px; height: 1px; background: linear-gradient(90deg,transparent,rgba(215,160,128,.65),rgba(215,160,128,.65),transparent); }
+    .journey-track::before { content: ""; position: absolute; left: 7%; right: 7%; top: 75px; height: 1px; background: linear-gradient(90deg,transparent,rgba(215,160,128,.65),rgba(215,160,128,.65),transparent); pointer-events: none; }
     .journey-step { position: relative; z-index: 1; min-height: 265px; padding: 0 22px 24px; border: 1px solid rgba(255,255,255,.11); background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)); }
     .journey-count { display: inline-block; margin-top: 22px; color: #c99572; font: italic 1rem var(--serif); }
-    .journey-symbol { position: relative; display: grid; place-items: center; width: 58px; height: 58px; margin: 0 0 27px auto; border: 1px solid rgba(215,160,128,.58); border-radius: 50%; color: #e0b391; background: #1b1a18; font: 1.35rem var(--serif); }
+    .journey-symbol { position: relative; z-index: 2; display: grid; place-items: center; width: 58px; height: 58px; margin: 0 0 27px auto; border: 1px solid rgba(215,160,128,.58); border-radius: 50%; color: #e0b391; background: #1b1a18; font: 1.35rem var(--serif); }
     .journey-step h3 { margin: 0 0 10px; color: #f4ece3; font: 400 1.65rem var(--serif); }
     .journey-step p { margin: 0; color: #b4aca2; font-size: .8rem; line-height: 1.8; }
     .journey-footnote { margin: 28px 0 0; color: #9b9286; font: italic 1rem var(--serif); text-align: center; }
@@ -698,11 +743,29 @@
         <h2 id="connect-title">Every connection begins with a hello.</h2>
         <p class="section-copy">Thank you for being part of this journey. I would love to hear from you, exchange ideas, and connect with readers who appreciate creativity and storytelling.</p>
         <div class="connect-actions">
-          <a class="button button-primary" href="https://www.amazon.in/stores/MAYUR-PRAJAPATI/author/B0FD7D8DWF" target="_blank" rel="noopener noreferrer">Amazon India (amazon.in) — Follow Author <span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-primary" href="https://www.amazon.com/stores/MAYUR-PRAJAPATI/author/B0FD7D8DWF" target="_blank" rel="noopener noreferrer">Amazon.com (United States) — Follow Author <span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdnwYd2epg7Bzw2HWG1fy6TRwv8MgmZ6xD5f3XPD7MleD_mWg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Join the Book Readers Community <span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-ghost" href="#amazon">All Amazon Stores <span class="button-arrow" aria-hidden="true">↓</span></a>
-          <a class="button button-ghost" href="mailto:shop.riseandread@gmail.com?subject=Hello%20Mayur%20Prajapati">Contact the Author <span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-community" href="https://docs.google.com/forms/d/e/1FAIpQLSdnwYd2epg7Bzw2HWG1fy6TRwv8MgmZ6xD5f3XPD7MleD_mWg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            <span class="connect-button-copy">
+              <span class="connect-button-kicker">For readers &amp; story lovers</span>
+              <span class="connect-button-title">Join the Book Readers Community</span>
+            </span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="https://www.amazon.in/stores/MAYUR-PRAJAPATI/author/B0FD7D8DWF" target="_blank" rel="noopener noreferrer">
+            <span class="connect-button-copy"><span class="connect-button-title">Amazon India</span><span class="connect-button-note">Follow the author on amazon.in</span></span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="https://www.amazon.com/stores/MAYUR-PRAJAPATI/author/B0FD7D8DWF" target="_blank" rel="noopener noreferrer">
+            <span class="connect-button-copy"><span class="connect-button-title">Amazon.com · United States</span><span class="connect-button-note">Follow the author on Amazon.com</span></span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="#amazon">
+            <span class="connect-button-copy"><span class="connect-button-title">All Amazon Stores</span><span class="connect-button-note">Explore all international author pages</span></span>
+            <span class="button-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="button button-secondary" href="mailto:shop.riseandread@gmail.com?subject=Hello%20Mayur%20Prajapati">
+            <span class="connect-button-copy"><span class="connect-button-title">Contact the Author</span><span class="connect-button-note">Send a personal message</span></span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
         <a class="email-address" href="mailto:shop.riseandread@gmail.com">shop.riseandread@gmail.com</a>
         <p class="closing-line">Thank you for stopping by.</p>
